@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlaucoSense - Glaucoma Detection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e0eafc, #cfdef3), url('/static/uploads/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #222;
+      font-family: 'Inter', sans-serif;
+    }
+    .hero-section {
+      padding: 3rem 0 2rem 0;
+      text-align: center;
+    }
+    .brand {
+      font-size: 2.7rem;
+      font-weight: bold;
+      color: #0d6efd;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .hero-desc {
+      font-size: 1.25rem;
+      color: #444;
+      margin-bottom: 2rem;
+    }
+    .upload-area {
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 2.5rem 2rem;
+      max-width: 480px;
+      margin: 0 auto 2rem auto;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+    .upload-area.dragover {
+      box-shadow: 0 8px 32px rgba(13,110,253,0.18);
+      border: 2px dashed #0d6efd;
+    }
+    .upload-icon {
+      font-size: 3.5rem;
+      color: #0d6efd;
+      margin-bottom: 1rem;
+      animation: bounce 1.5s infinite alternate;
+    }
+    @keyframes bounce {
+      to { transform: translateY(-10px); }
+    }
+    .upload-label {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .form-control[type="file"] {
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ced4da;
+      margin-bottom: 1rem;
+    }
+    .btn-analyze {
+      background: linear-gradient(90deg, #0d6efd 60%, #2575fc 100%);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.75rem 0;
+      width: 100%;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(13,110,253,0.08);
+      transition: background 0.2s;
+    }
+    .btn-analyze:hover {
+      background: linear-gradient(90deg, #2575fc 60%, #0d6efd 100%);
+    }
+    .progress {
+      height: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .help-link {
+      display: block;
+      margin-top: 1.5rem;
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .help-link:hover {
+      color: #2575fc;
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 2rem;
+      color: #888;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .login-link {
+      float: right;
+    }
+    @media (max-width: 600px) {
+      .upload-area { padding: 1.2rem 0.5rem; }
+      .brand { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand brand" href="#">GlaucoSense</a>
+     
+    </div>
+  </nav>
+  <section class="hero-section">
+    <img src="eye.webp" alt="GlaucoSense Logo" class="logo-img rounded-circle shadow mb-2" style="width:90px;">
+    <div class="brand">GlaucoSense</div>
+    <div class="hero-desc">AI-powered Glaucoma Detection from Retinal Images</div>
+  </section>
+  <div class="upload-area" id="upload-area">
+    <div class="upload-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-cloud-arrow-up" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M8 0a5.53 5.53 0 0 1 5.473 4.684A4.5 4.5 0 0 1 12.5 13H4a4 4 0 0 1-.001-8h.26A5.53 5.53 0 0 1 8 0Zm.5 7.5V11a.5.5 0 0 1-1 0V7.5H5.354a.5.5 0 0 1-.353-.854l2.646-2.647a.5.5 0 0 1 .707 0l2.646 2.647a.5.5 0 0 1-.353.854H8.5Z"/>
+      </svg>
+    </div>
+    <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+      <label for="image" class="upload-label">Drag & drop or click to select an eye image</label>
+      <input class="form-control" type="file" id="image" name="image" accept="image/*" required style="cursor:pointer;">
+      <div class="progress mt-3">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+      </div>
+      <button type="submit" class="btn-analyze mt-2">Analyze Image</button>
+    </form>
+    <a href="help.html" class="help-link">Need Help?</a>
+  </div>
+  <footer class="footer">
+    &copy; 2025 GlaucoSense. All rights reserved.
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Drag and drop upload area
+    const uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('image');
+    const form = document.getElementById('upload-form');
+    const progress = document.querySelector('.progress');
+    const progressBar = document.querySelector('.progress-bar');
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      if (fileInput.files.length === 0) return;
+      progress.style.display = 'block';
+      progressBar.style.width = '0%';
+      let percent = 0;
+      const interval = setInterval(() => {
+        percent += 10;
+        progressBar.style.width = percent + '%';
+        if (percent >= 100) clearInterval(interval);
+      }, 80);
+    });
+  </script>
+</body>
+</html>
+    
